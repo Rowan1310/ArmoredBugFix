@@ -1,0 +1,45 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ArmoredBugFix</AssemblyName>
+    <RootNamespace>ArmoredBugFix</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="StardewModdingAPI">
+      <HintPath>../game-libs/StardewModdingAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Stardew Valley">
+      <HintPath>../game-libs/Stardew Valley.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="0Harmony">
+      <HintPath>../game-libs/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="MonoGame.Framework">
+      <HintPath>../game-libs/MonoGame.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="StardewValley.GameData">
+      <HintPath>../game-libs/StardewValley.GameData.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="manifest.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
