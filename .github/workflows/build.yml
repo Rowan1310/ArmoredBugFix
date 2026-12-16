@@ -1,0 +1,41 @@
+
+name: Build ArmoredBugFix
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build mod
+        run: |
+          dotnet build ArmoredBugFix/ArmoredBugFix.csproj \
+            --configuration Release
+
+      - name: Package mod
+        run: |
+          mkdir -p release/ArmoredBugFix
+          cp ArmoredBugFix/bin/Release/net9.0/ArmoredBugFix.dll release/ArmoredBugFix/
+          cp ArmoredBugFix/manifest.json release/ArmoredBugFix/
+          cd release
+          zip -r ArmoredBugFix.zip ArmoredBugFix
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArmoredBugFix
+          path: release/ArmoredBugFix.zip
