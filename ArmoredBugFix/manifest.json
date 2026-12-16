@@ -1,0 +1,10 @@
+
+{
+  "Name": "Armored Bug Fix",
+  "Author": "Rowan1310",
+  "Version": "1.0.0",
+  "Description": "A compatibility-focused mod project for Armored Bug behavior.",
+  "UniqueID": "Rowan1310.ArmoredBugFix",
+  "EntryDll": "ArmoredBugFix.dll",
+  "MinimumApiVersion": "4.0.0"
+}
